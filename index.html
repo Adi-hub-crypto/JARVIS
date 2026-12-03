@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#05070f">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icon-180.png">
+  <title>JARVIS</title>
+  <link rel="icon" href="/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <!-- Desktop: a left rail. Phone: a bottom tab bar with the mic in the middle. -->
+  <aside class="rail">
+    <a class="brand" href="#command"><span class="orb sm"></span><span><b>J.A.R.V.I.S.</b><small id="railClock">--:--</small></span></a>
+    <nav id="tabs" aria-label="Pages"></nav>
+    <button class="rail-mic" id="railMic" title="Hold to talk (or hold ⌘J)"><span class="orb sm"></span><span>Hold to talk</span><kbd>⌘J</kbd></button>
+  </aside>
+
+  <header class="top">
+    <div class="page-t"><h1 id="pageTitle">JARVIS</h1><span id="pageSub"></span></div>
+    <div class="right">
+      <div class="daynav" id="daynav">
+        <button id="prevDay" class="icon-btn" aria-label="Previous day" title="Previous day (←)"><svg viewBox="0 0 20 20"><path d="M12.5 4.5L7 10l5.5 5.5"/></svg></button>
+        <button id="todayBtn" class="day-btn" title="Jump to today (T)"><span id="dayMain">TODAY</span></button>
+        <button id="nextDay" class="icon-btn" aria-label="Next day" title="Next day (→)"><svg viewBox="0 0 20 20"><path d="M7.5 4.5L13 10l-5.5 5.5"/></svg></button>
+      </div>
+      <span class="wx" id="wx"></span>
+      <button id="syncBtn" class="sync" title="Sync WHOOP"><span class="dot"></span><span id="syncState"></span></button>
+    </div>
+  </header>
+
+  <div id="banner"></div>
+  <main id="view"></main>
+  <footer class="foot" id="foot"></footer>
+
+  <nav class="tabbar" id="tabbar" aria-label="Pages"></nav>
+
+  <!-- JARVIS on every page -->
+  <button class="assist-fab" id="assistFab" title="Ask JARVIS (⌘K or /)"><span class="orb sm"></span><span>Ask JARVIS</span></button>
+  <aside class="assist" id="assist" hidden aria-label="JARVIS">
+    <div class="as-h"><span class="as-av"><span class="orb sm"></span></span><div class="as-t"><b>JARVIS</b><small id="assistCtx"></small></div><button class="as-new" id="assistNew" title="Start a new conversation">New chat</button><button class="as-x" id="assistClose" aria-label="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button></div>
+    <div class="chat-log as-log" id="assistLog"></div>
+    <div class="as-chips" id="assistChips"></div>
+    <div class="att-row"></div>
+    <div class="composer" id="assistComposer"><button class="att-btn" data-attach title="Add a file or photo (or paste / drop one)" aria-label="Add a file"><svg viewBox="0 0 20 20"><path d="M15.5 9.5l-5.8 5.8a3.6 3.6 0 0 1-5.1-5.1l6.2-6.2a2.4 2.4 0 0 1 3.4 3.4l-6.1 6.1a1.2 1.2 0 0 1-1.7-1.7l5.6-5.6"/></svg></button><button class="mic-in" id="assistMic" title="Hold to talk" aria-label="Hold to talk"><svg viewBox="0 0 20 20"><rect x="7" y="2.5" width="6" height="10" rx="3"/><path d="M4.5 9.5a5.5 5.5 0 0 0 11 0M10 15v2.5"/></svg></button>
+      <textarea id="assistIn" rows="1" placeholder="Message JARVIS…" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false"></textarea>
+      <button class="send" id="assistSend" aria-label="Send"><svg viewBox="0 0 20 20"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button></div>
+  </aside>
+
+  <div id="sheet" class="sheet" hidden>
+    <div class="sheet-card" role="dialog" aria-modal="true">
+      <button class="sheet-x icon-btn" data-close aria-label="Close"><svg viewBox="0 0 20 20"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+      <div id="sheetBody"></div>
+    </div>
+  </div>
+
+  <div id="spot" class="spot" hidden>
+    <div class="spot-box">
+      <div class="spot-in"><span class="orb sm"></span><input id="spotInput" placeholder="Ask JARVIS, or say what to do: “remind me to call Sam at 6”" autocomplete="off"><button class="spot-mic" id="spotMic" title="Hold to talk">🎙</button></div>
+      <div class="spot-sugg" id="spotSugg"></div>
+    </div>
+  </div>
+
+  <div id="voice" class="voice" hidden aria-live="polite">
+    <div class="voice-box"><div class="voice-orb"><i></i><i></i><i></i></div>
+      <div class="voice-txt" id="voiceTxt">Listening…</div><div class="voice-hint" id="voiceHint">Release to send</div></div>
+  </div>
+  <div id="toast" role="status"></div>
+  <input type="file" id="fileIn" multiple hidden>
+  <input type="file" id="libIn" multiple hidden>
+  <div id="tip" role="tooltip"></div>
+  <div id="report"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
